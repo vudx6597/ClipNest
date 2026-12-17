@@ -56,7 +56,7 @@ extension Agent {
     func clearHistory(){
         let a=NSAlert();a.messageText=tr("Xóa toàn bộ lịch sử?","Clear all history?","清空历史？","履歴を消去？")
         a.addButton(withTitle:"OK");a.addButton(withTitle:tr("Hủy","Cancel","取消","キャンセル"))
-        if a.runModal() == .alertFirstButtonReturn{historyClear();refreshHistory()}
+        if a.runModal() == .alertFirstButtonReturn{last=NSPasteboard.general.changeCount;historyClear();refreshHistory()}
     }
     func installLocalKeys(){
         _=NSEvent.addLocalMonitorForEvents(matching:.keyDown){event in
@@ -96,7 +96,7 @@ extension History {
     func pasteCurrent(){
         guard ids.indices.contains(cursor),let clip=Clip.get(ids[cursor]) else{return}
         let target=previous
-        clip.copy()
+        clip.copyToClipboard()
         let change=NSPasteboard.general.changeCount
         close()
         guard !testing,let target,target.processIdentifier != getpid(),AXIsProcessTrusted() else{return}

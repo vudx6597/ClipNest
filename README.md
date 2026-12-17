@@ -4,7 +4,7 @@
 
 A native macOS menu bar app for gathering files across windows and finding things you copied. Shake a dragged item to bring up a small shelf, collect more items, then drag the stack to its destination.
 
-**[Download ClipNest 1.9 for Mac](https://github.com/vudx6597/ClipNest/releases/latest)** · macOS 13 or later · Apple silicon and Intel · Liquid Glass on macOS 26
+**[Download ClipNest 1.9.1 for Mac](https://github.com/vudx6597/ClipNest/releases/latest)** · macOS 13 or later · Apple silicon and Intel · Liquid Glass on macOS 26
 
 ![Compact shelf](Shelf.png) ![Expanded selection](Grid.png)
 
@@ -39,7 +39,7 @@ The interface supports Vietnamese, English, Simplified Chinese, Japanese, Korean
 ## Privacy and storage
 
 - The app requests launch at login on first run. You can disable it in Settings. Clipboard recording starts enabled and can be paused or cleared. Images can be excluded.
-- History stays in memory. The default limit is 100 entries with an 8 MiB encoded data budget. Choose 25, 50, 100 or 200 entries and expiry on quit, after 15 minutes, one hour or one day. Closing the app always clears history. Very large images or rapid clipboard changes can be skipped.
+- History stays in memory. The default limit is 100 entries with an 8 MiB clipboard payload budget. Choose 25, 50, 100 or 200 entries and expiry on quit, after 15 minutes, one hour or one day. Closing the app always clears history. Very large images or rapid clipboard changes can be skipped.
 - ClipNest skips common concealed, transient and auto-generated pasteboard markers. Apps that do not mark sensitive content may still expose it to history. Pause recording before copying sensitive information.
 - Pinned shelves persist in plain JSON under `~/Library/Application Support/ClipNest`. File entries reference local paths. Raw images and promised files placed on a shelf can leave files under Images and Imports in that directory. Clearing history does not delete those files or pinned shelves.
 - No account or remote database is required. Sharing uses the selected macOS service.

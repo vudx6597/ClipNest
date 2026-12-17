@@ -49,15 +49,16 @@ int bindShortcut(int slot,unsigned code,unsigned modifiers){
  EventHotKeyID id={'DnSt',slot+1};
  return RegisterEventHotKey(code,modifiers,id,GetApplicationEventTarget(),0,&refs[slot])==noErr;
 }
-// Keep immutable serialized entries, newest first, bounded by bytes and count.
+// Keep immutable clip objects, newest first, bounded by bytes and count.
 #include <dispatch/dispatch.h>
 static long LIMIT=8L*1024*1024;
 #include <time.h>
-static struct record {CFDataRef data;long cost;time_t created;} list[200];
+#include <malloc/malloc.h>
+static struct record {CFTypeRef data;long cost;time_t created;} list[200];
 static long capacity=100;
 static long count,bytes;
 long historyCount(void){return count;}
-CFDataRef historyGet(long i){return i>=0 && i<count?list[i].data:NULL;}
+CFTypeRef historyGet(long i){return i>=0 && i<count?list[i].data:NULL;}
 void historyRemove(long i){
  if(i<0||i>=count)return;
  bytes-=list[i].cost;
@@ -75,16 +76,20 @@ void expireHistory(long seconds){
  time_t now=time(NULL);
  while(count && now-list[count-1].created>=seconds)historyRemove(count-1);
 }
-void historyClear(void){while(count)historyRemove(count-1);}
+void historyClear(void){
+ long previous=bytes;
+ while(count)historyRemove(count-1);
+ if(previous>=1024*1024)malloc_zone_pressure_relief(NULL,0);
+}
 void historyLimit(long mib){
  if(mib<1||mib>32)return;
  LIMIT=mib*1024*1024;
  while(bytes>LIMIT)historyRemove(count-1);
 }
-void historyPush(CFDataRef data,long size){
+void historyPush(CFTypeRef data,long size){
  if(!data || size<0 || size>LIMIT)return;
  CFRetain(data);
- for(long i=0;i<count;i++)if(CFEqual(data,list[i].data)){historyRemove(i);break;}
+ for(long i=0;i<count;i++)if(size==list[i].cost && CFEqual(data,list[i].data)){historyRemove(i);break;}
  while(count>=capacity||bytes+size>LIMIT)historyRemove(count-1);
  memmove(list+1,list,count*sizeof(*list));
  list[0]=(struct record){data,size,time(NULL)};bytes+=size;count++;

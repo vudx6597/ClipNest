@@ -5,9 +5,9 @@ void clearShortcuts(void);
 void historyCapacity(long maximum);
 void expireHistory(long seconds);
 #include <CoreFoundation/CoreFoundation.h>
-void historyPush(CFDataRef data,long size);
+void historyPush(CFTypeRef data,long size);
 long historyCount(void);
-CFDataRef historyGet(long index);
+CFTypeRef historyGet(long index) CF_RETURNS_NOT_RETAINED;
 void historyRemove(long index);
 void historyClear(void);
 void watchClipboard(int enabled);
