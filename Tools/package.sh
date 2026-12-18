@@ -18,7 +18,7 @@ CLIPNEST_SIGN_IDENTITY="$identity" ./build.sh arm64 x86_64
 app=ClipNest.app
 version=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$app/Contents/Info.plist")
 name="ClipNest-$version-universal"
-lipo -verify_arch arm64 x86_64 "$app/Contents/MacOS/ClipNest"
+lipo "$app/Contents/MacOS/ClipNest" -verify_arch arm64 x86_64
 codesign --verify --strict --all-architectures "$app"
 "$app/Contents/MacOS/ClipNest" --test
 mkdir disk
