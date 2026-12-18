@@ -89,6 +89,7 @@ extension History {
     func navigate(_ delta:Int){
         guard !ids.isEmpty,let doc=scroll.documentView else{return}
         cursor=min(max(0,cursor+delta),ids.count-1)
+        highlighted=Clip.get(ids[cursor])
         doc.scrollToVisible(NSRect(x:0,y:doc.frame.height-CGFloat(cursor+1)*40,width:1,height:40))
         refreshRows()
         for case let b as ClipButton in doc.subviews{b.needsDisplay=true}

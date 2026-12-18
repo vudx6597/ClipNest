@@ -34,5 +34,11 @@ if test Icon.swift -nt "$D/Resources/ClipNest.icns"; then
  swift -module-cache-path .build/modules Icon.swift
  iconutil -c icns .build/ClipNest.iconset -o "$D/Resources/ClipNest.icns"
 fi
-codesign --force --sign - ClipNest.app
+# A stable identity keeps the Accessibility grant (direct paste) across rebuilds; ad hoc changes every build.
+identity="${CLIPNEST_SIGN_IDENTITY:-}"
+if [ -z "$identity" ] && security find-identity -p codesigning 2>/dev/null | grep -q '"ClipNest Local Signing"'; then
+  identity="ClipNest Local Signing"
+fi
+codesign --force --sign "${identity:--}" ClipNest.app
 codesign --verify --strict ClipNest.app
+echo "signed with: ${identity:-ad hoc}"
