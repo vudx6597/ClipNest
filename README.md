@@ -40,8 +40,8 @@ The interface supports Vietnamese, English, Simplified Chinese, Japanese, Korean
 
 - The app requests launch at login on first run. You can disable it in Settings. Clipboard recording starts enabled and can be paused or cleared. Images can be excluded.
 - History stays in memory. The default limit is 100 entries with an 8 MiB clipboard payload budget. Choose 25, 50, 100 or 200 entries and expiry on quit, after 15 minutes, one hour or one day. Closing the app always clears history. Very large images or rapid clipboard changes can be skipped.
-- ClipNest skips common concealed, transient and auto-generated pasteboard markers. Apps that do not mark sensitive content may still expose it to history. Pause recording before copying sensitive information.
-- Pinned shelves persist in plain JSON under `~/Library/Application Support/ClipNest`. File entries reference local paths. Raw images and promised files placed on a shelf can leave files under Images and Imports in that directory. Clearing history does not delete those files or pinned shelves.
+- ClipNest skips concealed, transient and auto-generated pasteboard markers, including the older names some password managers and text expanders still use. Apps that do not mark sensitive content may still expose it to history. Pause recording before copying sensitive information.
+- Pinned shelves persist in plain JSON under `~/Library/Application Support/ClipNest`, readable only by your user account. File entries reference local paths. Raw images and promised files placed on a shelf are copied to Images and Imports in that directory. Copies that no pinned shelf uses are deleted the next time ClipNest starts. Clearing history does not delete pinned shelves.
 - No account or remote database is required. Sharing uses the selected macOS service.
 
 ## Build and test
@@ -56,4 +56,4 @@ cd ClipNest
 open ClipNest.app
 ```
 
-Use `./build.sh arm64 x86_64` for a universal build. The tests use sample data, open temporary windows and exercise gesture timing, clipboard filtering, keyboard navigation, drag payloads and ZIP creation. They do not send any messages or files. The universal binary was tested on Apple silicon with macOS 26. Intel and older macOS releases have not been runtime tested.
+Use `./build.sh arm64 x86_64` for a universal build. Builds are ad hoc signed by default, so macOS forgets the Accessibility permission for direct paste after every rebuild. Run `Tools/make-local-cert.sh` once to create a self-signed "ClipNest Local Signing" identity in your login keychain. `build.sh` uses it automatically, and then you grant Accessibility one more time. Set `CLIPNEST_SIGN_IDENTITY` to use another identity. The tests use sample data, open temporary windows and exercise gesture timing, clipboard filtering, keyboard navigation, drag payloads and ZIP creation. They do not send any messages or files. The universal binary was tested on Apple silicon with macOS 26. Intel and older macOS releases have not been runtime tested.

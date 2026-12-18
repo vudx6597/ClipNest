@@ -11,4 +11,4 @@
 - **⌥ ⇧ V** tạo khay từ clipboard. Bấm vào từng phím tắt trong Cài đặt để thay đổi.
 - Kéo lên AirDrop, Mail hoặc Messages để chia sẻ. Menu khay cho phép ghim, chép vào thư mục và nén thành ZIP.
 
-Mặc định app yêu cầu khởi động cùng máy và ghi lịch sử. Có thể tắt cả hai trong Cài đặt. Lịch sử nằm trong RAM, mặc định tối đa 100 mục và 8 MiB. Có thể chọn tự xóa sau 15 phút, 1 giờ, 1 ngày hoặc khi thoát. Tạm dừng ghi khi sao chép dữ liệu nhạy cảm. Khay ghim, ảnh thô và tệp được tạo khi thả có thể lưu trên đĩa trong `~/Library/Application Support/ClipNest`. Xóa lịch sử không xóa chúng.
+Mặc định app yêu cầu khởi động cùng máy và ghi lịch sử. Có thể tắt cả hai trong Cài đặt. Lịch sử nằm trong RAM, mặc định tối đa 100 mục và 8 MiB. Có thể chọn tự xóa sau 15 phút, 1 giờ, 1 ngày hoặc khi thoát. Tạm dừng ghi khi sao chép dữ liệu nhạy cảm. Khay ghim được lưu trong `~/Library/Application Support/ClipNest`, chỉ tài khoản của bạn đọc được. Ảnh thô và tệp được tạo khi thả cũng được lưu ở đó; bản nào không còn khay ghim dùng sẽ bị xóa ở lần mở app tiếp theo. Xóa lịch sử không xóa khay ghim.
