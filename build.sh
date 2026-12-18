@@ -10,8 +10,8 @@ cat > "$D/Info.plist" <<'PLIST'
 <key>CFBundleIdentifier</key><string>local.daovu.ClipNest</string>
 <key>CFBundleName</key><string>ClipNest</string>
 <key>CFBundlePackageType</key><string>APPL</string>
-<key>CFBundleShortVersionString</key><string>1.9.1</string>
-<key>CFBundleVersion</key><string>20</string>
+<key>CFBundleShortVersionString</key><string>1.9.2</string>
+<key>CFBundleVersion</key><string>21</string>
 <key>LSMinimumSystemVersion</key><string>13.0</string>
 <key>CFBundleIconFile</key><string>ClipNest</string>
 <key>LSUIElement</key><true/>
